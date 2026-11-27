@@ -7,7 +7,7 @@ name = "ltx-video"
 version = "0.1.2"
 description = "A package for LTX-Video model"
 authors = [
-    { name = "Sapir Weissbuch", email = "sapir@lightricks.com" }
+    { name = "LTX-Video Team", email = "ltx-video@lightricks.com" }
 ]
 requires-python = ">=3.10"
 readme = "README.md"
@@ -18,16 +18,25 @@ classifiers = [
 dependencies = [
     "torch>=2.1.0",
     "diffusers>=0.28.2",
-    "transformers>=4.44.2",
+    "transformers>=4.47.2,<4.52.0",
     "sentencepiece>=0.1.96",
-    "huggingface-hub~=0.25.2",
-    "einops"
+    "huggingface-hub~=0.30",
+    "einops",
+    "timm"
 ]
 
 [project.optional-dependencies]
-# Instead of thinking of them as optional, think of them as specific modes
-inference-script = [
-    "accelerate",
-    "matplotlib",
-    "imageio[ffmpeg]"
+inference = [
+    "imageio[ffmpeg]",
+    "av",
+    "torchvision"
 ]
+test = [
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+include = ["ltx_video*"]
+
+[tool.setuptools.package-data]
+ltx_video = ["configs/*.yaml"]
